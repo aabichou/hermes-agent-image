@@ -17,9 +17,9 @@ ADD https://raw.githubusercontent.com/NousResearch/hermes-agent/main/pyproject.t
 # temp dir using the system python, then copy the result.
 RUN cd /tmp && \
     cp /opt/venv-template/pyproject.toml . && \
-    uv lock 2>/dev/null && \
+    /opt/venv/bin/uv lock 2>&1 && \
     cp uv.lock /opt/venv-template/uv.lock && \
-    rm -rf /tmp/pyproject.toml /tmp/uv.lock
+    rm -rf /tmp/pyproject.toml /tmp/uv.lock pyproject.toml uv.lock
 
 RUN chown -R hermes:hermes /opt/venv-template
 USER hermes
